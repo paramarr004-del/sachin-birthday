@@ -1,485 +1,783 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Sachin — Luxury Surprise</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Great Vibes, Cinzel, Poppins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
+  <title>Happy Birthday, Sachin ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-black: #080808;
-      --gold-main: #D4AF37;
-      --gold-bright: #FFD700;
-      --gold-soft: #F9E6A8;
-      --gold-dark: #9C7A1F;
+      --bg-obsidian: #060507;
+      --bg-elevated: #110d10;
+      --bg-card: rgba(20, 15, 16, 0.86);
+      --gold-light: #fff1c2;
+      --gold-main: #d9a74a;
+      --gold-deep: #8f631b;
+      --rose-glow: #ff5d8f;
+      --text-main: #fdf8ee;
+      --text-muted: #c8b89b;
+      --border-gold: rgba(217, 167, 74, 0.36);
+      --shadow-gold: 0 0 36px rgba(217, 167, 74, 0.24);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 88%, rgba(255, 215, 0, 0.13), transparent 45%),
-        var(--bg-black);
-      color: #F8F3E6;
-      min-height: 100vh;
-      overflow-x: hidden;
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top, #18110c 0%, var(--bg-obsidian) 62%, #030203 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
     }
 
-    .font-cinzel {
-      font-family: 'Cinzel', serif;
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
 
-    .font-script {
-      font-family: 'Great Vibes', cursive;
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.24;
+      animation: orbFloat 12s ease-in-out infinite alternate;
     }
 
-    /* Gold Shimmer Text */
-    .gold-text {
-      background: linear-gradient(120deg, #9C7A1F 0%, #F9E6A8 28%, #FFD700 52%, #D4AF37 76%, #9C7A1F 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: goldShimmer 4.5s linear infinite;
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, var(--gold-main), transparent 70%);
+      top: -90px;
+      left: -80px;
     }
 
-    @keyframes goldShimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 220% center; }
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #7a2644, transparent 70%);
+      bottom: -120px;
+      right: -100px;
+      animation-delay: -5s;
     }
 
-    /* Luxury Glass Panel */
-    .gold-panel {
-      background: linear-gradient(160deg, rgba(20, 16, 10, 0.94), rgba(8, 8, 8, 0.98));
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.88),
-        inset 0 1px 0 rgba(255, 215, 0, 0.2);
-      backdrop-filter: blur(12px);
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, 22px) scale(1.12); }
     }
 
-    /* Luxury Buttons */
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: linear-gradient(to bottom, rgba(6, 5, 7, 0.88), rgba(6, 5, 7, 0));
+      backdrop-filter: blur(6px);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(18, 13, 12, 0.82);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-gold-outline,
     .btn-gold {
-      background: linear-gradient(135deg, #F9E6A8 0%, #FFD700 45%, #D4AF37 100%);
-      color: #080808;
-      font-weight: 700;
-      border: 1px solid rgba(255, 244, 204, 0.75);
-      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       cursor: pointer;
-    }
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(255, 215, 0, 0.48);
-    }
-    .btn-gold:active {
-      transform: translateY(0) scale(0.98);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .btn-ghost-gold {
-      background: rgba(212, 175, 55, 0.08);
-      color: #F9E6A8;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      transition: background 0.2s ease, transform 0.2s ease;
-      cursor: pointer;
+    .btn-gold-outline {
+      background: rgba(18, 13, 12, 0.85);
+      color: var(--gold-light);
     }
-    .btn-ghost-gold:hover {
-      background: rgba(212, 175, 55, 0.22);
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d286 0%, #c89336 52%, #8e5f16 100%);
+      color: #171006;
+      border-color: rgba(255, 236, 179, 0.7);
+      box-shadow: 0 6px 24px rgba(217, 167, 74, 0.35);
+    }
+
+    .btn-gold:hover,
+    .btn-gold-outline:hover {
       transform: translateY(-1px);
     }
 
-    /* Strictly Isolated Scenes (Only ONE scene visible at a time) */
-    .scene {
-      display: none;
-      opacity: 0;
+    .btn-gold:active,
+    .btn-gold-outline:active {
+      transform: scale(0.97);
     }
+
+    /* Scenes */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 20px 32px;
+      text-align: center;
+      overflow-y: auto;
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
     .scene.active {
       display: flex;
       opacity: 1;
-      animation: sceneFadeIn 0.55s ease forwards;
-    }
-    @keyframes sceneFadeIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      transform: scale(1);
     }
 
-    /* Scene 1 Countdown Animation */
-    .countdown-pop {
-      animation: countPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* Scene 1: Countdown */
+    .countdown-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(6.5rem, 24vw, 11.5rem);
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff6d6 0%, #e1b253 55%, #8d5e15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 36px rgba(217, 167, 74, 0.45));
+      animation: countPulse 0.9s ease-out;
     }
-    @keyframes countPop {
-      0% { transform: scale(0.4); opacity: 0; filter: blur(6px); }
-      45% { transform: scale(1.14); opacity: 1; filter: blur(0); }
+
+    @keyframes countPulse {
+      0% { transform: scale(0.55); opacity: 0; }
+      45% { transform: scale(1.12); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* Scene 2 Floating Background Particles */
-    .float-emoji {
+    .ready-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .ready-box.show {
+      display: flex;
+    }
+
+    .ready-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 8vw, 4.2rem);
+      font-weight: 600;
+      color: var(--gold-light);
+      text-shadow: 0 0 28px rgba(217, 167, 74, 0.35);
+    }
+
+    /* Scene 2: Happy Birthday My Love */
+    .floating-layer {
       position: fixed;
-      bottom: -80px;
+      inset: 0;
       pointer-events: none;
+      overflow: hidden;
       z-index: 1;
-      animation: floatUp linear infinite;
-      filter: drop-shadow(0 6px 14px rgba(212, 175, 55, 0.38));
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.95; }
-      85% { opacity: 0.9; }
-      100% { transform: translateY(-120vh) translateX(var(--drift, 30px)) rotate(var(--rot, 20deg)); opacity: 0; }
     }
 
-    /* Scene 3 Cake Flames, Smoke & Slice */
-    .flame {
-      transform-origin: center bottom;
-      animation: flicker 0.18s infinite alternate;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .flame.out {
+    .float-item {
+      position: absolute;
+      bottom: -80px;
+      font-size: var(--size, 28px);
       opacity: 0;
-      transform: scale(0.1) translateY(8px);
-      animation: none;
-    }
-    @keyframes flicker {
-      from { transform: scaleY(1) rotate(-3deg); }
-      to { transform: scaleY(1.16) rotate(3deg); }
+      animation: riseUp var(--dur, 8s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
     }
 
-    .smoke-puff {
-      opacity: 0;
+    @keyframes riseUp {
+      0% { transform: translateY(0) translateX(0) rotate(-6deg); opacity: 0; }
+      12% { opacity: 0.92; }
+      50% { transform: translateY(-52vh) translateX(var(--sway, 22px)) rotate(7deg); opacity: 0.95; }
+      88% { opacity: 0.85; }
+      100% { transform: translateY(-115vh) translateX(calc(var(--sway, 22px) * -0.6)) rotate(-5deg); opacity: 0; }
     }
-    .smoke-puff.show {
-      animation: smokeRise 1.5s ease-out forwards;
+
+    .hero-card {
+      position: relative;
+      z-index: 3;
+      max-width: 760px;
+      padding: 36px 24px;
+      border-radius: 28px;
+      background: radial-gradient(circle at top, rgba(217, 167, 74, 0.14), rgba(10, 8, 9, 0.72));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), var(--shadow-gold);
     }
-    @keyframes smokeRise {
-      0% { opacity: 0.9; transform: translateY(0) scale(0.75); }
-      100% { opacity: 0; transform: translateY(-40px) scale(1.85); }
+
+    .hero-kicker {
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      margin-bottom: 12px;
     }
+
+    .hero-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.4rem, 12.5vw, 6.8rem);
+      line-height: 1.04;
+      font-weight: 400;
+      background: linear-gradient(135deg, #fff7db 0%, #e7be62 48%, #b37d22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 26px rgba(217, 167, 74, 0.35));
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 4vw, 1.8rem);
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    /* Scene 3: Cake */
+    .cake-wrap {
+      position: relative;
+      width: min(320px, 82vw);
+      height: 290px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 10px auto 22px;
+    }
+
+    .cake-plate {
+      position: absolute;
+      bottom: 8px;
+      width: 96%;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #5d4012, #f2d388, #8c5e16, #f2d388, #5d4012);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8), 0 0 24px rgba(217, 167, 74, 0.25);
+    }
+
+    .cake-body {
+      position: relative;
+      bottom: 20px;
+      width: 240px;
+      height: 156px;
+      border-radius: 22px 22px 16px 16px;
+      background: linear-gradient(180deg, #3b1d26 0%, #220f15 65%, #16090d 100%);
+      border: 2px solid rgba(242, 211, 136, 0.55);
+      box-shadow: inset 0 8px 20px rgba(255, 224, 150, 0.14), 0 16px 36px rgba(0, 0, 0, 0.7);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cake-icing {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      height: 44px;
+      border-radius: 22px 22px 26px 26px;
+      background: linear-gradient(135deg, #fff0c4 0%, #d9a74a 55%, #9f6d1d 100%);
+      box-shadow: 0 6px 18px rgba(217, 167, 74, 0.35);
+    }
+
+    .cake-drip {
+      position: absolute;
+      top: 26px;
+      width: 22px;
+      height: 36px;
+      border-radius: 0 0 14px 14px;
+      background: linear-gradient(180deg, #e7be62, #a87420);
+    }
+
+    .drip-1 { left: 26px; height: 42px; }
+    .drip-2 { left: 74px; height: 28px; }
+    .drip-3 { left: 124px; height: 48px; }
+    .drip-4 { left: 174px; height: 32px; }
 
     .cake-slice {
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: center bottom;
-    }
-    .cake-cut .cake-slice {
-      transform: translate(40px, -18px) rotate(12deg);
-    }
-
-    /* Confetti Pieces for Cake Cut */
-    .confetti-piece {
-      position: fixed;
-      top: -20px;
-      width: 10px;
-      height: 16px;
-      z-index: 45;
-      pointer-events: none;
-      animation: confettiFall linear forwards;
-    }
-    @keyframes confettiFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-    }
-
-    /* Scene 4 Gift Cards */
-    .gift-card {
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .gift-card:hover {
-      transform: translateY(-6px);
-      border-color: #FFD700;
-      box-shadow: 0 22px 45px rgba(212, 175, 55, 0.3);
-    }
-
-    /* Gift 2 LARGE Glowing Circular Gold Frame (280px - 320px) */
-    .circle-frame-wrap {
-      width: min(310px, 78vw);
-      height: min(310px, 78vw);
-      min-width: 260px;
-      min-height: 260px;
-      border-radius: 50%;
-      padding: 8px;
-      background: linear-gradient(135deg, #F9E6A8, #FFD700, #D4AF37, #9C7A1F);
-      box-shadow:
-        0 0 40px rgba(212, 175, 55, 0.52),
-        0 18px 36px rgba(0, 0, 0, 0.85);
+      position: absolute;
+      bottom: 20px;
+      right: 12px;
+      width: 74px;
+      height: 136px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #f3d286, #4b232e 45%, #230f15 100%);
+      border: 1.5px solid var(--gold-light);
+      opacity: 0;
+      transform: translate(18px, 6px) rotate(8deg);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      font-size: 26px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
     }
-    .circle-frame-inner {
+
+    .cake-cut .cake-body {
+      transform: translateX(-24px);
+    }
+
+    .cake-cut .cake-slice {
+      opacity: 1;
+      transform: translate(34px, 0) rotate(13deg);
+    }
+
+    .candles {
+      position: absolute;
+      top: -54px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 26px;
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 54px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(45deg, #fff4d2, #fff4d2 6px, #d9a74a 6px, #d9a74a 12px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .flame {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 26px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fffbe6 15%, #ffbe3b 55%, #ff5a1f 100%);
+      box-shadow: 0 0 18px #ffae34, 0 0 34px rgba(255, 130, 40, 0.8);
+      animation: flicker 0.22s infinite alternate;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .candles-blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+    }
+
+    .smoke {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(235, 235, 245, 0.65), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candles-blown .smoke {
+      animation: smokeRise 1.8s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.7; transform: translate(-50%, 6px) scale(0.6); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.9); }
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) rotate(-3deg) scale(1); }
+      100% { transform: translateX(-50%) rotate(3deg) scale(1.08); }
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    /* Scene 4: Gifts Hub */
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 7vw, 3.4rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .gifts-grid {
+      width: 100%;
+      max-width: 920px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .gift-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 28px 20px;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .gift-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-light);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7), var(--shadow-gold);
+    }
+
+    .gift-emoji {
+      font-size: 54px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .gift-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .gift-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Gift Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 2, 4, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #171112 0%, #0b0809 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.9), var(--shadow-gold);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(15, 11, 12, 0.92);
+      color: var(--gold-light);
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    /* Gift 1 Layout */
+    .gift1-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 300px) 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .gift1-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--gold-main);
+      background: #120d0e;
+      box-shadow: var(--shadow-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .letter-box {
+      text-align: left;
+      background: rgba(255, 241, 194, 0.03);
+      border: 1px solid rgba(217, 167, 74, 0.24);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .letter-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.24rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    /* Gift 2: Circular Photo Gallery ONLY */
+    .circle-gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .circle-stage {
+      position: relative;
+      width: min(330px, 78vw);
+      height: min(330px, 78vw);
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(135deg, #fff1c2, #d9a74a, #7b5112, #f5d78e);
+      box-shadow: 0 0 42px rgba(217, 167, 74, 0.34), 0 18px 46px rgba(0, 0, 0, 0.78);
+    }
+
+    .circle-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: #080808;
-      border: 2px solid rgba(255, 244, 204, 0.65);
+      background: #120d0e;
+      border: 3px solid #0b0809;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .circle-frame-inner img {
+
+    .circle-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
-      border-radius: 50%;
-      transition: opacity 0.3s ease;
+      object-position: center 22%;
+      display: block;
     }
 
-    /* Scene 6 Phone Kiss Zoom & Ripple Animation */
-    .phone-kiss-emoji {
-      display: inline-block;
-      animation: kissZoom 2.4s ease-in-out infinite;
-      filter: drop-shadow(0 0 42px rgba(255, 215, 0, 0.75)) drop-shadow(0 0 18px rgba(244, 63, 94, 0.7));
+    .wish-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      color: var(--gold-light);
+      max-width: 580px;
     }
-    @keyframes kissZoom {
-      0% { transform: scale(0.72) translateY(16px) rotate(-6deg); opacity: 0.9; }
-      45% { transform: scale(1.42) translateY(-6px) rotate(3deg); opacity: 1; }
-      60% { transform: scale(1.26) translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: scale(0.72) translateY(16px) rotate(-6deg); opacity: 0.9; }
+
+    .dots-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dot-btn {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-main);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .dot-btn.active {
+      background: var(--gold-light);
+      transform: scale(1.2);
+    }
+
+    /* Gift 3 */
+    .gift3-box {
+      padding: 36px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gift3-kiss {
+      font-size: clamp(4.5rem, 16vw, 7.5rem);
+      animation: kissBeat 1.4s ease-in-out infinite;
+    }
+
+    .gift3-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 11vw, 5.6rem);
+      color: var(--gold-light);
+      text-shadow: 0 0 30px rgba(255, 93, 143, 0.45);
+    }
+
+    @keyframes kissBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    /* Scene 5: Grand Finale Video */
+    .video-shell {
+      width: 100%;
+      max-width: 780px;
+      border-radius: 26px;
+      padding: 14px;
+      background: rgba(18, 13, 14, 0.9);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), var(--shadow-gold);
+      margin-bottom: 22px;
+    }
+
+    .video-shell video {
+      width: 100%;
+      max-height: 58vh;
+      border-radius: 18px;
+      background: #050405;
+      display: block;
+    }
+
+    .media-fallback {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      padding: 18px;
+      text-align: center;
+    }
+
+    /* Scene 6: Final Phone Kiss */
+    .phone-kiss-stage {
+      position: relative;
+      width: min(320px, 82vw);
+      height: min(440px, 62vh);
+      border-radius: 38px;
+      border: 3px solid rgba(242, 211, 136, 0.7);
+      background: radial-gradient(circle at center, rgba(255, 93, 143, 0.16), rgba(12, 9, 11, 0.95) 70%);
+      box-shadow: 0 0 56px rgba(217, 167, 74, 0.3), inset 0 0 36px rgba(255, 93, 143, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 14px auto 22px;
+      cursor: pointer;
     }
 
     .kiss-ripple {
       position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      border: 3px solid rgba(255, 215, 0, 0.85);
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 128, 171, 0.8);
       opacity: 0;
       pointer-events: none;
     }
-    .kiss-ripple.burst {
+
+    .kiss-ripple.active {
       animation: rippleOut 1.3s ease-out forwards;
     }
+
     @keyframes rippleOut {
-      0% { transform: scale(0.45); opacity: 0.95; }
-      100% { transform: scale(3.0); opacity: 0; }
+      0% { width: 70px; height: 70px; opacity: 0.95; }
+      100% { width: 320px; height: 320px; opacity: 0; }
     }
 
-    .floating-kiss-mark {
-      position: fixed;
-      pointer-events: none;
-      z-index: 40;
-      font-size: 2.2rem;
-      animation: kissFloat 1.6s ease-out forwards;
-    }
-    @keyframes kissFloat {
-      0% { transform: scale(0.5) translateY(0); opacity: 1; }
-      100% { transform: scale(1.5) translateY(-110px); opacity: 0; }
+    .phone-kiss-emoji {
+      font-size: clamp(5rem, 18vw, 7.6rem);
+      z-index: 2;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Custom Scrollbar */
-    .luxury-scroll::-webkit-scrollbar { width: 6px; }
-    .luxury-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 999px; }
-    .luxury-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.55); border-radius: 999px; }
-  </style>
-</head>
-<body class="relative selection:bg-[#D4AF37] selection:text-black">
+    .phone-kiss-stage.kissed .phone-kiss-emoji {
+      transform: scale(1.42);
+    }
 
-  <!-- Background Floating Particles Layer (Active on Scene 2 & Finale) -->
-  <div id="celebration-layer" class="hidden fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+    .best-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.4rem, 12vw, 6.2rem);
+      background: linear-gradient(135deg, #fff5d1, #e5b85c, #ff85ad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(255, 115, 160, 0.35));
+    }
 
-  <!-- Top Header -->
-  <header class="fixed top-0 inset-x-0 z-40 px-4 py-3 flex items-center justify-between bg-gradient-to-b from-black/95 to-transparent">
-    <div id="stage-badge" class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#F9E6A8]/90 font-medium">
-      Scene 1 / 6 • Countdown
-    </div>
-    <button id="open-media-btn" type="button" class="btn-ghost-gold px-4 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5">
-      <span>📷</span>
-      <span>Media / Photos</span>
-    </button>
-  </header>
-
-  <!-- Floating Media / Photos Upload Modal -->
-  <div id="media-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="gold-panel w-full max-w-lg max-h-[88vh] overflow-y-auto luxury-scroll rounded-3xl p-5 sm:p-6 space-y-5">
-      <div class="flex items-center justify-between border-b border-[#D4AF37]/30 pb-3">
-        <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-[#FFD700]">Media / Photos Manager</h3>
-        <button id="close-media-btn" type="button" class="text-[#D4AF37] hover:text-white text-xl px-2 cursor-pointer">✕</button>
-      </div>
-
-      <!-- Section A: 7 Separate Photo Upload Slots -->
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs uppercase tracking-[0.2em] text-[#F9E6A8] font-semibold">7 Separate Photos</h4>
-          <span id="photo-count-badge" class="text-[11px] text-stone-300">0 / 7 uploaded</span>
-        </div>
-        <p class="text-xs text-stone-400">
-          Photo 1 is for Gift 1 (Birthday Card). Photos 2–7 are for Gift 2 (Circle Photo Gallery).
-        </p>
-        <div id="photo-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </div>
-
-      <!-- Section B: 1 Dedicated Video Upload Slot (Shown at Scene 5 Grand Finale) -->
-      <div class="space-y-2.5 pt-4 border-t border-[#D4AF37]/30">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs uppercase tracking-[0.2em] text-[#F9E6A8] font-semibold">1 Grand Finale Video</h4>
-          <span id="video-status-badge" class="text-[11px] text-stone-300">Default: video1.mp4</span>
-        </div>
-        <p class="text-xs text-stone-400">
-          This video plays in its own separate <strong>Scene 5 (Grand Finale Video)</strong> at the end, right after the 3 Gifts.
-        </p>
-        <label class="block w-full cursor-pointer border border-dashed border-[#D4AF37]/60 rounded-xl p-3.5 text-center hover:bg-[#D4AF37]/10 transition">
-          <span class="text-xs sm:text-sm font-medium text-[#F9E6A8]">🎬 Choose Video File (video1.mp4)</span>
-          <input id="video-upload-input" type="file" accept="video/*" class="hidden" />
-        </label>
-        <div id="modal-video-preview-wrap" class="hidden rounded-xl overflow-hidden border border-[#D4AF37]/45 bg-black">
-          <video id="modal-video-preview" controls playsinline class="w-full max-h-44 object-contain"></video>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Content Container -->
-  <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-4 py-20">
-
-    <!-- SCENE 1: Countdown ('3', '2', '1') + 'Ready for Surprise?' -->
-    <section id="scene-countdown" class="scene active w-full flex-col items-center justify-center text-center min-h-[72vh] gap-6">
-      <div id="countdown-number" class="font-cinzel text-8xl sm:text-[10rem] font-extrabold gold-text leading-none countdown-pop">3</div>
-      <h1 class="font-cinzel text-3xl sm:text-5xl font-bold gold-text tracking-wide drop-shadow-[0_0_24px_rgba(255,215,0,0.45)]">
-        Ready for Surprise?
-      </h1>
-    </section>
-
-    <!-- SCENE 2: Big Glowing 'Happy Birthday My Love' -->
-    <section id="scene-wish" class="scene w-full flex-col items-center justify-center text-center min-h-[72vh] gap-8">
-      <div class="text-4xl sm:text-6xl flex items-center gap-4">
-        <span>❤️</span><span>🎂</span><span>🎈</span>
-      </div>
-      <h1 class="font-script text-6xl sm:text-8xl md:text-9xl gold-text leading-tight max-w-4xl drop-shadow-[0_0_30px_rgba(255,215,0,0.4)]">
-        Happy Birthday My Love
-      </h1>
-      <p class="text-sm sm:text-lg text-[#F9E6A8]/85 max-w-xl">
-        Today is all about celebrating the most amazing person in my life — Happy Birthday, Sachin.
-      </p>
-      <button id="to-cake-btn" type="button" class="btn-gold px-8 py-3.5 rounded-full text-sm sm:text-base mt-2">
-        Continue to the Cake 🎂
-      </button>
-    </section>
-
-    <!-- SCENE 3: Interactive Birthday Cake (Blow Out Candles -> Cut the Cake) -->
-    <section id="scene-cake" class="scene w-full flex-col items-center justify-center text-center min-h-[72vh] gap-6">
-      <div class="space-y-2">
-        <p class="text-xs uppercase tracking-[0.3em] text-[#D4AF37]">Make a Birthday Wish</p>
-        <h2 id="cake-title" class="font-cinzel text-3xl sm:text-5xl font-bold text-[#F9E6A8]">
-          Blow Out the Candles
-        </h2>
-      </div>
-
-      <div id="cake-wrapper" class="relative w-[min(320px,82vw)] py-3 flex items-center justify-center">
-        <svg viewBox="0 0 320 260" class="w-full h-auto drop-shadow-[0_24px_38px_rgba(0,0,0,0.85)]">
-          <!-- Gold Plate -->
-          <ellipse cx="160" cy="232" rx="135" ry="18" fill="#18120c" stroke="#D4AF37" stroke-width="3" />
-          <ellipse cx="160" cy="228" rx="115" ry="12" fill="#2a2013" />
-
-          <!-- Cake Base -->
-          <rect x="65" y="138" width="190" height="86" rx="18" fill="#2a1d14" stroke="#D4AF37" stroke-width="2.5" />
-          <path d="M65 162 Q90 182 115 162 T165 162 T215 162 T255 162 L255 148 Q255 138 242 138 L78 138 Q65 138 65 148 Z" fill="#F9E6A8" />
-          <rect x="65" y="196" width="190" height="12" fill="#D4AF37" />
-
-          <!-- Sliceable Section -->
-          <g class="cake-slice">
-            <rect x="195" y="138" width="60" height="86" rx="12" fill="#3a281b" stroke="#FFD700" stroke-width="2" />
-            <path d="M195 160 Q210 175 225 160 T255 160 L255 148 Q255 138 242 138 L195 138 Z" fill="#F9E6A8" />
-            <rect x="195" y="196" width="60" height="12" fill="#FFD700" />
-          </g>
-
-          <!-- Top Tier -->
-          <rect x="102" y="88" width="116" height="54" rx="14" fill="#362417" stroke="#D4AF37" stroke-width="2.5" />
-          <path d="M102 106 Q120 120 138 106 T174 106 T218 106 L218 96 Q218 88 206 88 L114 88 Q102 88 102 96 Z" fill="#D4AF37" />
-
-          <!-- 3 Candles -->
-          <rect x="128" y="48" width="12" height="40" rx="4" fill="#F9E6A8" stroke="#9C7A1F" stroke-width="1.2" />
-          <rect x="154" y="42" width="12" height="46" rx="4" fill="#F9E6A8" stroke="#9C7A1F" stroke-width="1.2" />
-          <rect x="180" y="48" width="12" height="40" rx="4" fill="#F9E6A8" stroke="#9C7A1F" stroke-width="1.2" />
-
-          <!-- Flames -->
-          <g class="candle-flames">
-            <g class="flame">
-              <path d="M134 20 C142 32 143 42 134 44 C125 42 126 32 134 20 Z" fill="#f59e0b" />
-              <path d="M134 26 C138 34 138 40 134 41 C130 40 130 34 134 26 Z" fill="#fef08a" />
-            </g>
-            <g class="flame">
-              <path d="M160 12 C169 25 170 36 160 38 C150 36 151 25 160 12 Z" fill="#f59e0b" />
-              <path d="M160 19 C165 28 165 34 160 35 C155 34 155 28 160 19 Z" fill="#fef08a" />
-            </g>
-            <g class="flame">
-              <path d="M186 20 C194 32 195 42 186 44 C177 42 178 32 186 20 Z" fill="#f59e0b" />
-              <path d="M186 26 C190 34 190 40 186 41 C182 40 182 34 186 26 Z" fill="#fef08a" />
-            </g>
-          </g>
-
-          <!-- Smoke Puffs -->
-          <g id="cake-smoke" class="smoke-puff">
-            <circle cx="134" cy="34" r="6" fill="rgba(240,240,240,0.55)" />
-            <circle cx="160" cy="24" r="8" fill="rgba(255,235,160,0.6)" />
-            <circle cx="186" cy="34" r="6" fill="rgba(240,240,240,0.55)" />
-          </g>
-        </svg>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <button id="blow-candles-btn" type="button" class="btn-gold px-7 py-3.5 rounded-full text-sm sm:text-base">
-          Blow Out the Candles 💨
-        </button>
-        <button id="cut-cake-btn" type="button" class="hidden btn-gold px-7 py-3.5 rounded-full text-sm sm:text-base">
-          Cut the Cake 🔪
-        </button>
-        <button id="to-gifts-btn" type="button" class="hidden btn-gold px-7 py-3.5 rounded-full text-sm sm:text-base">
-          Next: Open Your 3 Gifts 🎁
-        </button>
-      </div>
-    </section>
-
-    <!-- SCENE 4: 3 Luxury Gold Gift Boxes Hub -->
-    <section id="scene-gifts-hub" class="scene w-full flex-col items-center justify-center text-center min-h-[72vh] gap-8">
-      <div class="space-y-2">
-        <p class="text-xs uppercase tracking-[0.3em] text-[#D4AF37]">Specially For You</p>
-        <h2 class="font-cinzel text-4xl sm:text-5xl font-bold gold-text">Open Your 3 Gifts</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full max-w-4xl">
-        <button type="button" data-open-gift="1" class="gift-card gold-panel rounded-3xl p-7 flex flex-col items-center gap-3.5 text-center cursor-pointer">
-          <div class="text-6xl">🎁</div>
-          <h3 class="font-cinzel text-2xl font-bold text-[#FFD700]">Gift 1</h3>
-          <p class="text-xs sm:text-sm text-stone-300">Birthday Card &amp; Photo 1</p>
-        </button>
-
-        <button type="button" data-open-gift="2" class="gift-card gold-panel rounded-3xl p-7 flex flex-col items-center gap-3.5 text-center cursor-pointer">
-          <div class="text-6xl">💝</div>
-          <h3 class="font-cinzel text-2xl font-bold text-[#FFD700]">Gift 2</h3>
-          <p class="text-xs sm:text-sm text-stone-300">Circle Photo Gallery (2–7)</p>
-        </button>
-
-        <button type="button" data-open-gift="3" class="gift-card gold-panel rounded-3xl p-7 flex flex-col items-center gap-3.5 text-center cursor-pointer">
-          <div class="text-6xl">😘</div>
-          <h3 class="font-cinzel text-2xl font-bold text-[#FFD700]">Gift 3</h3>
-          <p class="text-xs sm:text-sm text-stone-300">Big Romantic Message</p>
-        </button>
-      </div>
-
-      <button id="to-video-finale-btn" type="button" class="btn-gold px-8 py-3.5 rounded-full text-sm sm:text-base mt-2">
-        Watch Grand Finale Video 🎬 →
-      </button>
-    </section>
-
-    <!-- GIFT 1: Side-by-Side Birthday Card + Photo 1 -->
-    <section id="scene-gift-1" class="scene w-full flex-col items-center justify-center min-h-[74vh] gap-6">
-      <div class="w-full max-w-5xl gold-panel rounded-3xl p-5 sm:p-8 flex flex-col md:flex-row items-center gap-7">
-        <!-- Photo 1 -->
-        <div class="w-full md:w-[38%] flex flex-col items-center gap-2">
-          <div class="w-full aspect-[3/4] max-w-[300px] rounded-2xl overflow-hidden border-2 border-[#D4AF37] shadow-2xl bg-black">
-    
+    /* Media Picker Modal */
+    .media
