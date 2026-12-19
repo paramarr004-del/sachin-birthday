@@ -1,783 +1,536 @@
-<!DOCTYPE.html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Sachin ❤️</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-obsidian: #060507;
-      --bg-elevated: #110d10;
-      --bg-card: rgba(20, 15, 16, 0.86);
-      --gold-light: #fff1c2;
-      --gold-main: #d9a74a;
-      --gold-deep: #8f631b;
-      --rose-glow: #ff5d8f;
-      --text-main: #fdf8ee;
-      --text-muted: #c8b89b;
-      --border-gold: rgba(217, 167, 74, 0.36);
-      --shadow-gold: 0 0 36px rgba(217, 167, 74, 0.24);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at top, #18110c 0%, var(--bg-obsidian) 62%, #030203 100%);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow: hidden;
-    }
-
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.24;
-      animation: orbFloat 12s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, var(--gold-main), transparent 70%);
-      top: -90px;
-      left: -80px;
-    }
-
-    .orb-2 {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, #7a2644, transparent 70%);
-      bottom: -120px;
-      right: -100px;
-      animation-delay: -5s;
-    }
-
-    @keyframes orbFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(26px, 22px) scale(1.12); }
-    }
-
-    /* Top Bar */
-    .topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      background: linear-gradient(to bottom, rgba(6, 5, 7, 0.88), rgba(6, 5, 7, 0));
-      backdrop-filter: blur(6px);
-    }
-
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(18, 13, 12, 0.82);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      box-shadow: var(--shadow-gold);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-gold-outline,
-    .btn-gold {
-      border: 1px solid var(--border-gold);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-gold-outline {
-      background: rgba(18, 13, 12, 0.85);
-      color: var(--gold-light);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #f3d286 0%, #c89336 52%, #8e5f16 100%);
-      color: #171006;
-      border-color: rgba(255, 236, 179, 0.7);
-      box-shadow: 0 6px 24px rgba(217, 167, 74, 0.35);
-    }
-
-    .btn-gold:hover,
-    .btn-gold-outline:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-gold:active,
-    .btn-gold-outline:active {
-      transform: scale(0.97);
-    }
-
-    /* Scenes */
-    .stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-    }
-
-    .scene {
-      position: fixed;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 76px 20px 32px;
-      text-align: center;
-      overflow-y: auto;
-      opacity: 0;
-      transform: scale(0.97);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-
-    .scene.active {
-      display: flex;
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    /* Scene 1: Countdown */
-    .countdown-number {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(6.5rem, 24vw, 11.5rem);
-      font-weight: 700;
-      line-height: 1;
-      background: linear-gradient(180deg, #fff6d6 0%, #e1b253 55%, #8d5e15 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 36px rgba(217, 167, 74, 0.45));
-      animation: countPulse 0.9s ease-out;
-    }
-
-    @keyframes countPulse {
-      0% { transform: scale(0.55); opacity: 0; }
-      45% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .ready-box {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      animation: fadeUp 0.7s ease forwards;
-    }
-
-    .ready-box.show {
-      display: flex;
-    }
-
-    .ready-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.3rem, 8vw, 4.2rem);
-      font-weight: 600;
-      color: var(--gold-light);
-      text-shadow: 0 0 28px rgba(217, 167, 74, 0.35);
-    }
-
-    /* Scene 2: Happy Birthday My Love */
-    .floating-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .float-item {
-      position: absolute;
-      bottom: -80px;
-      font-size: var(--size, 28px);
-      opacity: 0;
-      animation: riseUp var(--dur, 8s) linear infinite;
-      animation-delay: var(--delay, 0s);
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-    }
-
-    @keyframes riseUp {
-      0% { transform: translateY(0) translateX(0) rotate(-6deg); opacity: 0; }
-      12% { opacity: 0.92; }
-      50% { transform: translateY(-52vh) translateX(var(--sway, 22px)) rotate(7deg); opacity: 0.95; }
-      88% { opacity: 0.85; }
-      100% { transform: translateY(-115vh) translateX(calc(var(--sway, 22px) * -0.6)) rotate(-5deg); opacity: 0; }
-    }
-
-    .hero-card {
-      position: relative;
-      z-index: 3;
-      max-width: 760px;
-      padding: 36px 24px;
-      border-radius: 28px;
-      background: radial-gradient(circle at top, rgba(217, 167, 74, 0.14), rgba(10, 8, 9, 0.72));
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), var(--shadow-gold);
-    }
-
-    .hero-kicker {
-      font-size: 12px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold-main);
-      margin-bottom: 12px;
-    }
-
-    .hero-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.4rem, 12.5vw, 6.8rem);
-      line-height: 1.04;
-      font-weight: 400;
-      background: linear-gradient(135deg, #fff7db 0%, #e7be62 48%, #b37d22 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 26px rgba(217, 167, 74, 0.35));
-      margin-bottom: 14px;
-    }
-
-    .hero-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.25rem, 4vw, 1.8rem);
-      color: var(--text-muted);
-      margin-bottom: 26px;
-    }
-
-    /* Scene 3: Cake */
-    .cake-wrap {
-      position: relative;
-      width: min(320px, 82vw);
-      height: 290px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      margin: 10px auto 22px;
-    }
-
-    .cake-plate {
-      position: absolute;
-      bottom: 8px;
-      width: 96%;
-      height: 24px;
-      border-radius: 50%;
-      background: linear-gradient(90deg, #5d4012, #f2d388, #8c5e16, #f2d388, #5d4012);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8), 0 0 24px rgba(217, 167, 74, 0.25);
-    }
-
-    .cake-body {
-      position: relative;
-      bottom: 20px;
-      width: 240px;
-      height: 156px;
-      border-radius: 22px 22px 16px 16px;
-      background: linear-gradient(180deg, #3b1d26 0%, #220f15 65%, #16090d 100%);
-      border: 2px solid rgba(242, 211, 136, 0.55);
-      box-shadow: inset 0 8px 20px rgba(255, 224, 150, 0.14), 0 16px 36px rgba(0, 0, 0, 0.7);
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cake-icing {
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      right: -2px;
-      height: 44px;
-      border-radius: 22px 22px 26px 26px;
-      background: linear-gradient(135deg, #fff0c4 0%, #d9a74a 55%, #9f6d1d 100%);
-      box-shadow: 0 6px 18px rgba(217, 167, 74, 0.35);
-    }
-
-    .cake-drip {
-      position: absolute;
-      top: 26px;
-      width: 22px;
-      height: 36px;
-      border-radius: 0 0 14px 14px;
-      background: linear-gradient(180deg, #e7be62, #a87420);
-    }
-
-    .drip-1 { left: 26px; height: 42px; }
-    .drip-2 { left: 74px; height: 28px; }
-    .drip-3 { left: 124px; height: 48px; }
-    .drip-4 { left: 174px; height: 32px; }
-
-    .cake-slice {
-      position: absolute;
-      bottom: 20px;
-      right: 12px;
-      width: 74px;
-      height: 136px;
-      border-radius: 14px;
-      background: linear-gradient(160deg, #f3d286, #4b232e 45%, #230f15 100%);
-      border: 1.5px solid var(--gold-light);
-      opacity: 0;
-      transform: translate(18px, 6px) rotate(8deg);
-      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-    }
-
-    .cake-cut .cake-body {
-      transform: translateX(-24px);
-    }
-
-    .cake-cut .cake-slice {
-      opacity: 1;
-      transform: translate(34px, 0) rotate(13deg);
-    }
-
-    .candles {
-      position: absolute;
-      top: -54px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 26px;
-    }
-
-    .candle {
-      position: relative;
-      width: 14px;
-      height: 54px;
-      border-radius: 6px;
-      background: repeating-linear-gradient(45deg, #fff4d2, #fff4d2 6px, #d9a74a 6px, #d9a74a 12px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-    }
-
-    .flame {
-      position: absolute;
-      top: -26px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 16px;
-      height: 26px;
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      background: radial-gradient(circle at 50% 70%, #fffbe6 15%, #ffbe3b 55%, #ff5a1f 100%);
-      box-shadow: 0 0 18px #ffae34, 0 0 34px rgba(255, 130, 40, 0.8);
-      animation: flicker 0.22s infinite alternate;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    .candles-blown .flame {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.2);
-    }
-
-    .smoke {
-      position: absolute;
-      top: -36px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 12px;
-      height: 36px;
-      border-radius: 999px;
-      background: radial-gradient(circle, rgba(235, 235, 245, 0.65), transparent 70%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .candles-blown .smoke {
-      animation: smokeRise 1.8s ease-out forwards;
-    }
-
-    @keyframes smokeRise {
-      0% { opacity: 0.7; transform: translate(-50%, 6px) scale(0.6); }
-      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.9); }
-    }
-
-    @keyframes flicker {
-      0% { transform: translateX(-50%) rotate(-3deg) scale(1); }
-      100% { transform: translateX(-50%) rotate(3deg) scale(1.08); }
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin-top: 8px;
-    }
-
-    /* Scene 4: Gifts Hub */
-    .section-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 7vw, 3.4rem);
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-    }
-
-    .gifts-grid {
-      width: 100%;
-      max-width: 920px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .gift-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 28px 20px;
-      cursor: pointer;
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    }
-
-    .gift-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold-light);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7), var(--shadow-gold);
-    }
-
-    .gift-emoji {
-      font-size: 54px;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .gift-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-    }
-
-    .gift-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* Gift Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(3, 2, 4, 0.86);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
-      position: relative;
-      width: 100%;
-      max-width: 860px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: linear-gradient(180deg, #171112 0%, #0b0809 100%);
-      border: 1px solid var(--border-gold);
-      border-radius: 28px;
-      padding: 28px 22px;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.9), var(--shadow-gold);
-    }
-
-    .modal-close {
-      position: sticky;
-      top: 0;
-      float: right;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border-gold);
-      background: rgba(15, 11, 12, 0.92);
-      color: var(--gold-light);
-      font-size: 20px;
-      cursor: pointer;
-      z-index: 5;
-    }
-
-    /* Gift 1 Layout */
-    .gift1-layout {
-      display: grid;
-      grid-template-columns: minmax(220px, 300px) 1fr;
-      gap: 24px;
-      align-items: start;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 720px) {
-      .gift1-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .portrait-frame {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 2px solid var(--gold-main);
-      background: #120d0e;
-      box-shadow: var(--shadow-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .letter-box {
-      text-align: left;
-      background: rgba(255, 241, 194, 0.03);
-      border: 1px solid rgba(217, 167, 74, 0.24);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .letter-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
-      color: var(--gold-light);
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .letter-body {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.24rem;
-      line-height: 1.65;
-      color: var(--text-main);
-      white-space: pre-line;
-    }
-
-    /* Gift 2: Circular Photo Gallery ONLY */
-    .circle-gallery {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      margin-top: 10px;
-    }
-
-    .circle-stage {
-      position: relative;
-      width: min(330px, 78vw);
-      height: min(330px, 78vw);
-      border-radius: 50%;
-      padding: 8px;
-      background: linear-gradient(135deg, #fff1c2, #d9a74a, #7b5112, #f5d78e);
-      box-shadow: 0 0 42px rgba(217, 167, 74, 0.34), 0 18px 46px rgba(0, 0, 0, 0.78);
-    }
-
-    .circle-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #120d0e;
-      border: 3px solid #0b0809;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .circle-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-    }
-
-    .wish-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.35rem, 4vw, 1.9rem);
-      color: var(--gold-light);
-      max-width: 580px;
-    }
-
-    .dots-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .dot-btn {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-main);
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .dot-btn.active {
-      background: var(--gold-light);
-      transform: scale(1.2);
-    }
-
-    /* Gift 3 */
-    .gift3-box {
-      padding: 36px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .gift3-kiss {
-      font-size: clamp(4.5rem, 16vw, 7.5rem);
-      animation: kissBeat 1.4s ease-in-out infinite;
-    }
-
-    .gift3-text {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3rem, 11vw, 5.6rem);
-      color: var(--gold-light);
-      text-shadow: 0 0 30px rgba(255, 93, 143, 0.45);
-    }
-
-    @keyframes kissBeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.16); }
-    }
-
-    /* Scene 5: Grand Finale Video */
-    .video-shell {
-      width: 100%;
-      max-width: 780px;
-      border-radius: 26px;
-      padding: 14px;
-      background: rgba(18, 13, 14, 0.9);
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), var(--shadow-gold);
-      margin-bottom: 22px;
-    }
-
-    .video-shell video {
-      width: 100%;
-      max-height: 58vh;
-      border-radius: 18px;
-      background: #050405;
-      display: block;
-    }
-
-    .media-fallback {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      padding: 18px;
-      text-align: center;
-    }
-
-    /* Scene 6: Final Phone Kiss */
-    .phone-kiss-stage {
-      position: relative;
-      width: min(320px, 82vw);
-      height: min(440px, 62vh);
-      border-radius: 38px;
-      border: 3px solid rgba(242, 211, 136, 0.7);
-      background: radial-gradient(circle at center, rgba(255, 93, 143, 0.16), rgba(12, 9, 11, 0.95) 70%);
-      box-shadow: 0 0 56px rgba(217, 167, 74, 0.3), inset 0 0 36px rgba(255, 93, 143, 0.18);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin: 14px auto 22px;
-      cursor: pointer;
-    }
-
-    .kiss-ripple {
-      position: absolute;
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 128, 171, 0.8);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .kiss-ripple.active {
-      animation: rippleOut 1.3s ease-out forwards;
-    }
-
-    @keyframes rippleOut {
-      0% { width: 70px; height: 70px; opacity: 0.95; }
-      100% { width: 320px; height: 320px; opacity: 0; }
-    }
-
-    .phone-kiss-emoji {
-      font-size: clamp(5rem, 18vw, 7.6rem);
-      z-index: 2;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .phone-kiss-stage.kissed .phone-kiss-emoji {
-      transform: scale(1.42);
-    }
-
-    .best-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.4rem, 12vw, 6.2rem);
-      background: linear-gradient(135deg, #fff5d1, #e5b85c, #ff85ad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 24px rgba(255, 115, 160, 0.35));
-    }
-
-    /* Media Picker Modal */
-    .media
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sachin ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#050505;color:#fff0c5;
+ font-family:'Cormorant Garamond',serif;
+ text-align:center;overflow-x:hidden;
+}
+:root{--gold:#e7bd62;--light:#fff1bd}
+.scene{
+ display:none;min-height:100vh;width:100%;
+ padding:75px 16px 35px;
+ flex-direction:column;align-items:center;
+ justify-content:center;overflow:hidden;
+}
+.scene.active{display:flex;animation:fade 1s}
+@keyframes fade{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+h1,h2{font-family:'Great Vibes',cursive;color:var(--light)}
+h1{font-size:clamp(55px,13vw,105px)}
+h2{font-size:clamp(42px,10vw,75px)}
+p{font-size:22px;line-height:1.5}
+button{
+ background:linear-gradient(135deg,#fff0b4,#c18b2e);
+ border:1px solid #ffe6a0;color:#170f04;
+ padding:13px 23px;border-radius:30px;
+ font-size:16px;font-weight:bold;
+ margin:10px;cursor:pointer;
+}
+button:active{transform:scale(.95)}
+.gold{color:var(--gold)}
+.small{font-size:19px;color:#d5c39c}
+.card{
+ background:linear-gradient(145deg,#19130e,#090707);
+ border:1px solid var(--gold);
+ border-radius:25px;padding:22px;
+ width:100%;max-width:850px;
+ box-shadow:0 0 35px #c99b4533;
+}
+input[type=file]{
+ max-width:100%;color:white;
+ margin:15px auto;padding:12px;
+ background:#17110c;border:1px solid var(--gold);
+ border-radius:12px;
+}
+.floating{
+ position:fixed;bottom:-70px;z-index:20;
+ pointer-events:none;
+ animation:up linear forwards;
+}
+@keyframes up{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-115vh) rotate(40deg);opacity:0}
+}
+
+/* Countdown */
+.count{
+ font-size:clamp(130px,35vw,210px);
+ color:var(--gold);
+ text-shadow:0 0 45px #d5a43e;
+ animation:pulse .8s infinite alternate;
+}
+@keyframes pulse{to{transform:scale(1.1)}}
+
+/* Welcome */
+.welcome{
+ font-size:clamp(65px,15vw,125px);
+ line-height:1.15;
+ text-shadow:0 0 30px #d5a43e;
+}
+
+/* Cake */
+.cake-area{margin:55px auto 25px}
+.cake{
+ position:relative;width:230px;height:145px;margin:auto;
+ background:linear-gradient(#632b35,#2b1018);
+ border:3px solid var(--gold);
+ border-radius:18px 18px 12px 12px;
+}
+.icing{
+ height:35px;
+ background:linear-gradient(90deg,#fff0ba,#c18b2e,#fff0ba);
+ border-radius:15px 15px 30px 30px;
+}
+.candle{
+ position:absolute;top:-55px;left:105px;
+ width:17px;height:55px;
+ background:repeating-linear-gradient(45deg,#fff,#fff 7px,#c18b2e 7px,#c18b2e 14px);
+ border-radius:5px;
+}
+.flame{
+ position:absolute;top:-27px;left:2px;
+ width:14px;height:24px;border-radius:50%;
+ background:orange;box-shadow:0 0 20px orange;
+ animation:pulse .2s infinite alternate;
+}
+.blown .flame{display:none}
+.plate{
+ width:280px;height:20px;border-radius:50%;
+ background:linear-gradient(90deg,#8a5d18,#ffe6a0,#8a5d18);
+ margin:auto;
+}
+.cut .cake{transform:translateX(-25px);opacity:.8}
+.cut .cake:after{
+ content:"🍰";position:absolute;right:-90px;top:40px;font-size:65px;
+}
+
+/* Gifts */
+.gifts{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;width:100%;max-width:850px;margin:25px auto;
+}
+.gift{
+ background:#17110c;border:1px solid var(--gold);
+ border-radius:22px;padding:28px 15px;cursor:pointer;
+}
+.gift span{font-size:55px;display:block}
+.gift h3{font-size:28px;color:var(--gold);margin:10px}
+
+/* Letter */
+.letter-layout{
+ display:grid;grid-template-columns:1fr 1.3fr;
+ gap:20px;align-items:center;
+}
+.photo-frame{
+ border:4px solid var(--gold);
+ border-radius:20px;padding:6px;
+}
+.photo-frame img{
+ width:100%;height:350px;object-fit:cover;border-radius:14px;
+}
+.letter{
+ text-align:left;padding:20px;
+ border:1px solid #b88a3c;border-radius:20px;background:#100c0b;
+}
+.letter p{font-size:21px;line-height:1.6;margin:10px 0}
+.letter h2{text-align:center;font-size:42px;margin-bottom:12px}
+
+/* Individual memories */
+.heart-photo{
+ width:min(290px,75vw);
+ height:min(290px,75vw);
+ border:7px solid var(--gold);
+ border-radius:50%;overflow:hidden;
+ box-shadow:0 0 35px #d5a43e66;
+ margin:20px auto;
+ background:#19100d;
+}
+.heart-photo img{
+ width:100%;height:100%;object-fit:cover;
+}
+.memory-wish{
+ font-size:clamp(24px,6vw,36px);
+ color:#ffe6a0;max-width:600px;
+ margin:15px auto;
+}
+.counter{color:var(--gold);font-size:20px}
+
+/* Video */
+.video-box{
+ width:100%;max-width:750px;
+ border:2px solid var(--gold);
+ padding:10px;border-radius:22px;
+ background:#120d0e;margin:20px auto;
+}
+video{width:100%;max-height:65vh;border-radius:14px}
+
+/* Love */
+.big-kiss{font-size:clamp(100px,25vw,180px);animation:pulse 1.2s infinite}
+.love-text{font-size:clamp(45px,12vw,95px);color:var(--gold)}
+.phone{
+ width:min(300px,85vw);height:420px;
+ border:4px solid var(--gold);border-radius:40px;
+ background:radial-gradient(circle,#512034,#090608 70%);
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:25px;
+ box-shadow:0 0 50px #d5a43e66;
+ cursor:pointer;margin:25px auto;
+}
+.phone .kiss{font-size:100px;transition:.3s}
+.phone.kissed .kiss{transform:scale(1.7)}
+.phone small{font-size:19px;color:#ffe6a0}
+
+@media(max-width:650px){
+ .letter-layout{grid-template-columns:1fr}
+ .photo-frame img{height:300px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 -->
+<section class="scene active" id="s1">
+ <div class="count" id="count">3</div>
+ <h2 id="ready" style="display:none">READY FOR A SURPRISE?</h2>
+ <button id="start" style="display:none" onclick="show('s2')">
+ OPEN YOUR SURPRISE ❤️
+ </button>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene" id="s2">
+ <div class="welcome">
+ HAPPY<br>BIRTHDAY<br>
+ <span class="gold">MY LOVE</span>
+ </div>
+ <p style="font-size:27px">To the most special person in my world ❤️</p>
+ <p style="font-size:40px;margin:20px">🎂 💛 🎈 💖 🎈</p>
+ <button onclick="show('s3')">LET'S CELEBRATE ✨</button>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene" id="s3">
+ <h2>Make A Birthday Wish</h2>
+ <p class="small">Close your eyes and make a beautiful wish, my love.</p>
+ <div class="cake-area" id="cakeArea">
+  <div class="cake">
+   <div class="icing"></div>
+   <div class="candle"><div class="flame"></div></div>
+  </div>
+  <div class="plate"></div>
+ </div>
+ <h2 id="cakeMessage">Make A Wish, Sachin! 🎂</h2>
+ <button onclick="blow()">BLOW THE CANDLE 💨</button>
+ <button onclick="cutCake()">CUT THE CAKE 🔪</button>
+ <button onclick="show('s4')">NEXT SURPRISE ❤️</button>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene" id="s4">
+ <h2>Three Little Gifts For You</h2>
+ <p class="small">Each one holds a piece of my heart. ❤️</p>
+ <div class="gifts">
+  <div class="gift" onclick="show('s5')">
+   <span>💌</span><h3>Gift One</h3>
+   <p>A Letter From My Heart</p>
+  </div>
+  <div class="gift" onclick="startMemories()">
+   <span>📸</span><h3>Gift Two</h3>
+   <p>Our Beautiful Memories</p>
+  </div>
+  <div class="gift" onclick="show('s7')">
+   <span>🎬</span><h3>Gift Three</h3>
+   <p>A Special Video For You</p>
+  </div>
+ </div>
+</section>
+
+<!-- SCENE 5: LETTER -->
+<section class="scene" id="s5">
+ <h2>A Letter For You ❤️</h2>
+ <p class="small">Choose Sachin's photo.</p>
+ <input type="file" accept="image/*" onchange="onePhoto(event)">
+ <div class="card letter-layout">
+  <div class="photo-frame">
+   <img id="boyPhoto" alt="Sachin's Photo"
+   src="https://placehold.co/400x500/17110c/e7bd62?text=Add+Sachin+Photo">
+  </div>
+  <div class="letter">
+   <h2>❤️ Happy Birthday, Sachin ❤️</h2>
+   <p>Dear Sachin,</p>
+   <p>On your special day, I just want to remind you how special you are to me. ❤️</p>
+   <p>You are not just a person in my life; you are someone who makes my world more beautiful. I wish you endless happiness, success, good health and all the love your heart deserves.</p>
+   <p>May every dream of yours come true, may your smile never fade, and may life always give you reasons to be happy.</p>
+   <p>Thank you for being a beautiful part of my life. I hope this birthday brings you countless unforgettable memories.</p>
+   <p>Happy Birthday, My Love! ❤️🎂</p>
+   <p style="text-align:right">Forever yours. 💗</p>
+  </div>
+ </div>
+ <button onclick="show('s4')">BACK TO GIFTS</button>
+ <button onclick="startMemories()">NEXT GIFT ❤️</button>
+</section>
+
+<!-- SCENE 6: SEVEN PHOTOS -->
+<section class="scene" id="s6">
+ <h2>Our Beautiful Memories ❤️</h2>
+ <p class="small">Seven pictures, seven wishes, one special person.</p>
+
+ <p>Choose exactly 7 photos from your Gallery.</p>
+ <input type="file" id="photoInput" accept="image/*" multiple onchange="loadPhotos(event)">
+
+ <div id="memoryContent" style="display:none">
+  <div class="heart-photo">
+   <img id="memoryPhoto" alt="Our Memory">
+  </div>
+  <div class="counter" id="photoCounter">PHOTO 1 OF 7</div>
+  <h2 id="memoryTitle">My Favourite Person ❤️</h2>
+  <p class="memory-wish" id="memoryWish"></p>
+  <button onclick="previousPhoto()">❮ PREVIOUS</button>
+  <button onclick="nextPhoto()">NEXT PHOTO ❯</button>
+ </div>
+
+ <p id="photoHelp" class="small">
+ Your seven beautiful memories will appear one by one here.
+ </p>
+ <button onclick="show('s4')">BACK TO GIFTS</button>
+</section>
+
+<!-- SCENE 7: VIDEO -->
+<section class="scene" id="s7">
+ <h2>A Special Video For You 🎬</h2>
+ <p class="small">This little video is made with lots of love.</p>
+
+ <input type="file" accept="video/*" onchange="loadVideo(event)">
+
+ <div class="video-box">
+  <video id="birthdayVideo" controls playsinline>
+   Your browser does not support video.
+  </video>
+  <p id="videoHelp" class="small">
+   Choose your birthday video from your phone.
+  </p>
+ </div>
+
+ <button onclick="show('s4')">BACK TO GIFTS</button>
+ <button onclick="show('s8')">CONTINUE ❤️</button>
+</section>
+
+<!-- SCENE 8 -->
+<section class="scene" id="s8">
+ <h2>My Last Little Gift...</h2>
+ <div class="big-kiss">💋</div>
+ <div class="love-text">I LOVE YOU</div>
+ <div style="font-size:40px;color:#ff8aab">MY DIL KA ❤️</div>
+ <p style="font-size:25px;margin:20px">
+ You are my favourite hello and my hardest goodbye.
+ </p>
+ <p style="font-size:35px">😘 💗 💋</p>
+ <button onclick="show('s9')">ONE LAST SURPRISE ✨</button>
+</section>
+
+<!-- SCENE 9 -->
+<section class="scene" id="s9">
+ <h1>YOU ARE THE BEST</h1>
+ <h2>In My World, Always! ❤️</h2>
+ <p class="small">And now... a special kiss just for you.</p>
+
+ <div class="phone" id="phone" onclick="kissPhone()">
+  <div class="kiss" id="phoneKiss">💋</div>
+  <small id="phoneText">TOUCH THE SCREEN FOR A KISS</small>
+ </div>
+
+ <h2 id="finalText">I LOVE YOU, SACHIN ❤️</h2>
+ <p>Happy Birthday, My Love! 🎂</p>
+ <button onclick="resetAll()">WATCH AGAIN ❤️</button>
+</section>
+
+<script>
+/* COUNTDOWN */
+let number=3;
+const timer=setInterval(()=>{
+ number--;
+ if(number>0){
+  document.getElementById('count').textContent=number;
+ }else{
+  clearInterval(timer);
+  document.getElementById('count').style.display='none';
+  document.getElementById('ready').style.display='block';
+  document.getElementById('start').style.display='inline-block';
+ }
+},1200);
+
+/* SCENES */
+function show(id){
+ document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+ if(id==='s2'||id==='s9')startFloating();
+}
+
+/* FLOATING HEARTS */
+function startFloating(){
+ const symbols=['❤️','💛','💖','🎈','🎂','💕','✨','💗'];
+ for(let i=0;i<25;i++){
+  const el=document.createElement('div');
+  el.className='floating';
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(20+Math.random()*30)+'px';
+  el.style.animationDuration=(5+Math.random()*7)+'s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),13000);
+ }
+}
+
+/* CAKE */
+function blow(){
+ document.getElementById('cakeArea').classList.add('blown');
+ document.getElementById('cakeMessage').textContent='YOUR WISH IS ON ITS WAY! ✨';
+}
+function cutCake(){
+ document.getElementById('cakeArea').classList.add('cut');
+ document.getElementById('cakeMessage').textContent='A SWEET CAKE FOR MY SWEET LOVE! 🍰';
+}
+
+/* GIFT ONE PHOTO */
+let firstPhotoURL='';
+function onePhoto(event){
+ const file=event.target.files[0];
+ if(file){
+  if(firstPhotoURL)URL.revokeObjectURL(firstPhotoURL);
+  firstPhotoURL=URL.createObjectURL(file);
+  document.getElementById('boyPhoto').src=firstPhotoURL;
+ }
+}
+
+/* GIFT TWO: 7 PHOTOS */
+let photos=[];
+let photoIndex=0;
+let photoURLs=[];
+
+const wishes=[
+ "You are the most beautiful part of my life. ❤️",
+ "Your smile is my favourite thing in this world. 💛",
+ "I wish I could hug you right now. 🤗",
+ "May every day bring you endless happiness. ✨",
+ "You deserve all the love in the universe. 💗",
+ "My heart will always choose you. ❤️",
+ "Forever my favourite person. Sending you a thousand kisses! 😘"
+];
+
+const titles=[
+ "My Favourite Person ❤️",
+ "Your Beautiful Smile 💛",
+ "A Special Memory 💕",
+ "My Happiness ✨",
+ "My Whole World 🌹",
+ "Always And Forever 💗",
+ "My One And Only 😘"
+];
+
+function loadPhotos(event){
+ const files=Array.from(event.target.files);
+ if(files.length!==7){
+  alert("Please select exactly 7 photos.");
+  event.target.value='';
+  return;
+ }
+ photoURLs.forEach(url=>URL.revokeObjectURL(url));
+ photos=files;
+ photoURLs=files.map(file=>URL.createObjectURL(file));
+ photoIndex=0;
+ document.getElementById('photoHelp').style.display='none';
+ document.getElementById('memoryContent').style.display='block';
+ displayPhoto();
+}
+
+function displayPhoto(){
+ if(photos.length!==7)return;
+ document.getElementById('memoryPhoto').src=photoURLs[photoIndex];
+ document.getElementById('photoCounter').textContent=
+  'PHOTO '+(photoIndex+1)+' OF 7';
+ document.getElementById('memoryTitle').textContent=titles[photoIndex];
+ document.getElementById('memoryWish').textContent=wishes[photoIndex];
+}
+
+function nextPhoto(){
+ if(photos.length!==7){
+  alert('Please upload your 7 photos first.');
+  return;
+ }
+ if(photoIndex<6){
+  photoIndex++;
+  displayPhoto();
+ }else{
+  show('s7');
+ }
+}
+
+function previousPhoto(){
+ if(photoIndex>0){
+  photoIndex--;
+  displayPhoto();
+ }
+}
+
+function startMemories(){
+ show('s6');
+ if(photos.length===7)displayPhoto();
+}
+
+/* GIFT THREE: VIDEO */
+let videoURL='';
+function loadVideo(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(file);
+ const video=document.getElementById('birthdayVideo');
+ video.src=videoURL;
+ video.load();
+ document.getElementById('videoHelp').textContent='YOUR SPECIAL VIDEO IS READY ❤️';
+}
+
+/* FINAL KISS */
+function kissPhone(){
+ const phone=document.getElementById('phone');
+ phone.classList.add('kissed');
+ document.getElementById('phoneKiss').textContent='💋';
+ document.getElementById('phoneText').textContent='A KISS JUST FOR YOU, MY LOVE!';
+ document.getElementById('finalText').textContent='MUAHHH! 😘❤️';
+
+ for(let i=0;i<25;i++){
+  const el=document.createElement('div');
+  el.className='floating';
+  el.textContent=['💋','❤️','💕','😘'][Math.floor(Math.random()*4)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize='35px';
+  el.style.animationDuration='4s';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),4500);
+ }
+}
+
+/* RESET */
+function resetAll(){
+ document.getElementById('cakeArea').classList.remove('blown','cut');
+ document.getElementById('cakeMessage').textContent='Make A Wish, Sachin! 🎂';
+ document.getElementById('phone').classList.remove('kissed');
+ document.getElementById('phoneText').textContent='TOUCH THE SCREEN FOR A KISS';
+ document.getElementById('finalText').textContent='I LOVE YOU, SACHIN ❤️';
+ show('s1');
+}
+</script>
+</body>
+</html>
