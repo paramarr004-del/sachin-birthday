@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Sachin ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff0c5;font-family:Georgia,serif;text-align:center}
+:root{--gold:#e7bd62}
+.scene{display:none;min-height:100vh;padding:65px 15px 30px;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.scene.active{display:flex;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+h1,h2{color:#fff1bd;text-shadow:0 0 20px #c99b45;font-family:Georgia,serif}
+h1{font-size:clamp(48px,12vw,95px)}h2{font-size:clamp(36px,9vw,65px)}
+p{font-size:20px;line-height:1.5}.gold{color:var(--gold)}
+button,.pick{display:inline-block;background:linear-gradient(135deg,#fff0b4,#c18b2e);color:#170f04;border:0;border-radius:30px;padding:13px 20px;margin:6px;font-weight:bold;font-size:15px;cursor:pointer}
+.pick input{display:none}.panel{width:min(900px,100%);background:#110d0b;border:1px solid var(--gold);border-radius:22px;padding:18px;box-shadow:0 0 30px #c99b4533}
+.floating{position:fixed;bottom:-50px;pointer-events:none;z-index:9;animation:rise 7s linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.count{font-size:clamp(120px,35vw,200px);color:var(--gold)}
+.cake{font-size:130px;margin:15px}.letter-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;text-align:left;align-items:center}
+.letter-layout img{width:100%;height:330px;object-fit:cover;border:4px solid var(--gold);border-radius:18px}
+.letter{border:1px solid var(--gold);border-radius:18px;padding:18px}.letter p{font-size:19px}
+.heart-photo{width:min(300px,75vw);height:min(300px,75vw);border:7px solid var(--gold);border-radius:50%;overflow:hidden;margin:15px auto;box-shadow:0 0 30px #d5a43e66}
+.heart-photo img{width:100%;height:100%;object-fit:cover}
+.wish{font-size:clamp(23px,6vw,34px);color:#ffe6a0}
+#videoPlayer{width:100%;max-height:60vh;background:#000;border-radius:14px}
+.phone{width:min(290px,85vw);height:390px;border:4px solid var(--gold);border-radius:38px;background:radial-gradient(circle,#512034,#090608 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;margin:20px auto;cursor:pointer}
+.phone span{font-size:100px;transition:.3s}.phone.kissed span{transform:scale(1.6)}
+.note{font-size:15px;color:#d6c49c}
+@media(max-width:650px){.letter-layout{grid-template-columns:1fr}.letter-layout img{height:280px}}
+</style>
+</head>
+<body>
+<section class="scene active" id="s1"><div class="count" id="count">3</div><h2 id="ready" hidden>READY FOR A SURPRISE?</h2><button id="start" hidden onclick="show('s2')">OPEN YOUR SURPRISE ❤️</button></section>
+<section class="scene" id="s2"><h1>HAPPY<br>BIRTHDAY<br><span class="gold">MY LOVE</span></h1><p>To the most special person in my world ❤️</p><p style="font-size:38px">🎂 💛 🎈 💖 🎈</p><button onclick="show('s3')">LET'S CELEBRATE ✨</button></section>
+<section class="scene" id="s3"><h2>Make A Birthday Wish</h2><p>Close your eyes and make a beautiful wish, my love.</p><div class="cake" id="cake">🎂🕯️</div><h2 id="cakeMsg">Make a wish, Sachin!</h2><button onclick="document.getElementById('cake').textContent='🎂';document.getElementById('cakeMsg').textContent='Your wish is on its way! ✨'">BLOW THE CANDLE 💨</button><button onclick="document.getElementById('cake').textContent='🍰';document.getElementById('cakeMsg').textContent='A sweet cake for my sweet love!'">CUT THE CAKE 🔪</button><button onclick="show('s4')">NEXT SURPRISE ❤️</button></section>
+<section class="scene" id="s4"><h2>Three Little Gifts For You</h2><p>Each one holds a piece of my heart. ❤️</p><div class="panel"><button onclick="show('s5')">💌 GIFT ONE – LOVE LETTER</button><button onclick="show('s6')">📸 GIFT TWO – OUR MEMORIES</button><button onclick="show('s7')">🎬 GIFT THREE – VIDEO</button></div></section>
+<section class="scene" id="s5"><h2>A Letter For You ❤️</h2><div class="panel letter-layout"><div><label class="pick">CHOOSE BIRTHDAY PHOTO<input id="boyInput" type="file" accept="image/*"></label><img id="boyPhoto" alt="Sachin's photo" src="https://placehold.co/400x500/17110c/e7bd62?text=Sachin+Photo"></div><div class="letter"><h2>❤️ Happy Birthday, Sachin ❤️</h2><p>Dear Sachin,</p><p>On your special day, I just want to remind you how special you are to me. ❤️</p><p>You are not just a person in my life; you are someone who makes my world more beautiful. I wish you endless happiness, success, good health and all the love your heart deserves.</p><p>May every dream of yours come true, may your smile never fade, and may life always give you reasons to be happy.</p><p>Thank you for being a beautiful part of my life. I hope this birthday brings you countless unforgettable memories.</p><p>Happy Birthday, My Love! ❤️🎂</p><p style="text-align:right">Forever yours. 💗</p></div></div><button onclick="show('s4')">BACK TO GIFTS</button><button onclick="show('s6')">NEXT GIFT ❤️</button></section>
+<section class="scene" id="s6"><h2>Our Beautiful Memories ❤️</h2><p>Choose exactly 7 photos from your phone.</p><label class="pick">SELECT 7 PHOTOS<input id="memoryInput" type="file" accept="image/*" multiple></label><p class="note" id="photoStatus">Your photos will appear one by one in heart frames.</p><div id="memoryArea" hidden><div class="heart-photo"><img id="memoryPhoto" alt="Memory photo"></div><p id="photoCount" class="gold">PHOTO 1 OF 7</p><h2 id="memoryTitle"></h2><p class="wish" id="memoryWish"></p><button onclick="prevPhoto()">❮ PREVIOUS</button><button onclick="nextPhoto()">NEXT PHOTO ❯</button></div><button onclick="show('s4')">BACK TO GIFTS</button></section>
+<section class="scene" id="s7"><h2>A Special Video For You 🎬</h2><p>Choose your birthday video from your phone.</p><label class="pick">CHOOSE VIDEO<input id="videoInput" type="file" accept="video/*"></label><div class="panel"><video id="videoPlayer" controls playsinline hidden></video><p id="videoStatus" class="note">Your selected video will play here.</p></div><button onclick="show('s4')">BACK TO GIFTS</button><button onclick="show('s8')">CONTINUE ❤️</button></section>
+<section class="scene" id="s8"><h2>My Last Little Gift...</h2><div style="font-size:120px">💋</div><h1 class="gold">I LOVE YOU</h1><h2>MY DIL KA ❤️</h2><p>You are my favourite hello and my hardest goodbye.</p><button onclick="show('s9')">ONE LAST SURPRISE ✨</button></section>
+<section class="scene" id="s9"><h1>YOU ARE THE BEST</h1><h2>In My World, Always! ❤️</h2><p>A special kiss just for you.</p><div class="phone" id="phone" onclick="kiss()"><span>💋</span><p id="kissText">TOUCH THE SCREEN FOR A KISS</p></div><h2 id="finalText">I LOVE YOU, SACHIN ❤️</h2><p>Happy Birthday, My Love! 🎂</p><button onclick="location.reload()">WATCH AGAIN ❤️</button></section>
+<script>
+function show(id){document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id==='s2'||id==='s9')floatHearts()}
+let n=3;const countdown=setInterval(()=>{n--;if(n>0)document.getElementById('count').textContent=n;else{clearInterval(countdown);document.getElementById('count').hidden=true;document.getElementById('ready').hidden=false;document.getElementById('start').hidden=false}},1000);
+function floatHearts(){['❤️','💛','💖','🎈','🎂','💕','✨'].forEach((s,i)=>{for(let j=0;j<3;j++){let e=document.createElement('div');e.className='floating';e.textContent=s;e.style.left=Math.random()*95+'vw';e.style.fontSize=(22+Math.random()*24)+'px';e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),11000)}})}
+let boyURL=null,memoryURLs=[],memoryFiles=[],idx=0;
+document.getElementById('boyInput').addEventListener('change',e=>{let f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please choose an image file.');return}if(boyURL)URL.revokeObjectURL(boyURL);boyURL=URL.createObjectURL(f);document.getElementById('boyPhoto').src=boyURL});
+const wishes=['You are the most beautiful part of my life. ❤️','Your smile is my favourite thing in this world. 💛','I wish I could hug you right now. 🤗','May every day bring you endless happiness. ✨','You deserve all the love in the universe. 💗','My heart will always choose you. ❤️','Forever my favourite person. Sending you a thousand kisses! 😘'];
+const titles=['My Favourite Person ❤️','Your Beautiful Smile 💛','A Special Memory 💕','My Happiness ✨','My Whole World 🌹','Always And Forever 💗','My One And Only 😘'];
+document.getElementById('memoryInput').addEventListener('change',e=>{let files=Array.from(e.target.files||[]);if(files.length!==7){alert('Please select exactly 7 photos. You selected '+files.length+'.');e.target.value='';return}if(files.some(f=>!f.type.startsWith('image/'))){alert('Please select image files only.');e.target.value='';return}memoryURLs.forEach(URL.revokeObjectURL);memoryFiles=files;memoryURLs=files.map(f=>URL.createObjectURL(f));idx=0;document.getElementById('memoryArea').hidden=false;document.getElementById('photoStatus').hidden=true;displayMemory()});
+function displayMemory(){document.getElementById('memoryPhoto').src=memoryURLs[idx];document.getElementById('photoCount').textContent='PHOTO '+(idx+1)+' OF 7';document.getElementById('memoryTitle').textContent=titles[idx];document.getElementById('memoryWish').textContent=wishes[idx]}
+function nextPhoto(){if(!memoryFiles.length){alert('Please select your 7 photos first.');return}if(idx<6){idx++;displayMemory()}else{show('s7')}}
+function prevPhoto(){if(idx>0){idx--;displayMemory()}}
+let videoURL=null;
+document.getElementById('videoInput').addEventListener('change',e=>{let f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('video/')){alert('Please choose a video file.');return}if(videoURL)URL.revokeObjectURL(videoURL);videoURL=URL.createObjectURL(f);let v=document.getElementById('videoPlayer');v.src=videoURL;v.hidden=false;v.load();document.getElementById('videoStatus').textContent='Your video is ready. Press Play ❤️'});
+function kiss(){document.getElementById('phone').classList.add('kissed');document.getElementById('kissText').textContent='A KISS JUST FOR YOU, MY LOVE!';document.getElementById('finalText').textContent='MUAHHH! 😘❤️';floatHearts()}
+</script>
+</body>
+</html>
